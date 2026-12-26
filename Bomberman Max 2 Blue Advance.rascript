@@ -1,44 +1,14 @@
-// Bomberman Max 2: Blue Advance
-// #ID = 5984
-
-// $0021EC: [8-Bits] Game State
-//          0x00 = Logos
-//          0x01 = Intro Sequence 1
-//          0x02 = Intro Sequence 2
-//          0x03 = Main Menu
-//          0x04 = Battle Menu
-//          0x05 = Pitch Menu
-//          0x06 = Zone/Stage Select
-//          0x07 = In-Stage
-//          0x08 = Ending
-//          0x0b = Minigame
 function GameState() => byte(0x0021EC)
-
-// $002248: [8-Bits] Screen State
-//          0x0e = Merge Screen
-//          0x13 = Selecting Players
-//          0x15 = Selecting Charabom
-//          0x16 = Enemy Selecting
-//          0x17 = Vs Screen
-//          0x18 = Pick Tactic Screen
-//          0x19 = Choosing Tactic
-//          0x29 = Extra Minigames
-//          0x1a = Battle Ongoing
-//          0x1b = Results Screen
-
 function ScreenState() => byte(0x002248)
 
-// $00DCA0: [8-Bits] KameKing Unlocked
-//          0x00 = Not Unlocked
-//          0x01 = Unlocked
-function KameKingUnlocked() => byte(0x00DCA0)
+//KameKing Unlocked
 
-// True on the frame one of the given boss stage "Cleared" flags goes 0 -> 1
+function KameKingUnlocked() => byte(0x00DCA0)
 function BossFlagSet(flags) => any_of(flags, f => prev(byte(f)) == 0x00 && byte(f) == 0x01)
 
-// $002322: [8-Bits] Damage Animation
-//          0x00 = Idle
-//          0x01+ = Damaged
+// Damage Animation
+// 0x00 = Idle
+// 0x01+ = Damaged
 function DamageAnimation() => byte(0x002322)
 
 function JumpRace() => GameState() == 0x07 && ScreenState() == 0x29 && Minigame() == 0x03
@@ -46,7 +16,7 @@ function JumpRaceStarted() => JumpRace() && (prev(ScreenState()) != 0x29 || prev
 function Damaged() => DamageAnimation() != 0x00
 function BattleDefeatScreen() => GameState() == 0x04 && ScreenState() == 0x1b && BattleModeResults() == 0x02
 
-// $008090: [8-Bits] Player Charabom List
+
 function PlayerCharabom() => byte(0x008090)
 
 //stages 1-2 to 1-19 not cleared 1-1 is pre-cleared with save
@@ -63,10 +33,9 @@ GardenBossFlags = [0x00DA31, 0x00DA33, 0x00DA35]
 function StageClearedFlag(zone, stage) => byte(0x00da11 + (zone - 1) * 0x30 + (stage - 1) * 0x02)
 
 
-// $00DA00: [8-Bits] Zone 1 First-Clear Flag
-//          Zones 2-5 use $00DA01-$00DA04
-//          0x00 = First stage not cleared yet
-//          0x01 = First stage cleared
+// Zone 1 First-Clear Flag
+// Zones 2-5 use $00DA01-$00DA04
+
 function FirstClearFlag(zone) => byte(0x00da00 + zone - 1)
 
 function ZoneClearedNow(zone, stage_count) =>
@@ -82,7 +51,6 @@ DiningStages   = 19
 ToolshopStages = 19
 LabStages      = 24
 
-// Zone 2 to 5 first-stage persistent flag (DA01-DA04) and every later stage "Cleared" flag are 0
 function ZoneFresh(persistentFlag, stageFlags) => byte(persistentFlag) == 0x00 && all_of(stageFlags, f => byte(f) == 0x00)
 
 LibraryBossFlags  = [0x00DA61, 0x00DA63, 0x00DA65]
@@ -100,8 +68,6 @@ LabStageFlags     = [0x00DAD3, 0x00DAD5, 0x00DAD7, 0x00DAD9, 0x00DADB, 0x00DADD,
                      0x00DAE5, 0x00DAE7, 0x00DAE9, 0x00DAEB, 0x00DAED, 0x00DAEF, 0x00DAF1, 0x00DAF3, 0x00DAF5,
                      0x00DAF7, 0x00DAF9, 0x00DAFB, 0x00DAFD, 0x00DAFF]
 
-// $008091: [8-Bits] Enemy Charabom List
-//          Same IDs as the Player Charabom List
 function EnemyCharabom() => byte(0x008091)
 
 StageCharaboms = [
@@ -126,7 +92,7 @@ function StageCharabomsFound() {
 }
 
 function CharabomUnlocked(id) => byte(0x00db00 + id * 0x10)
-//10 single-type, 6 dual-type (merge) and KameKing (Jump Rope)
+//10 single-type / 6 dual-type trough merge / KameKing trhough Jump Rope
 BlueCharabomIds = [0x01, 0x03, 0x05, 0x07, 0x09, 0x0a, 0x0c, 0x0e, 0x10, 0x12, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a]
 
 function StageCharabomsDelta() {
@@ -157,38 +123,27 @@ function PrevSoloCharabomsFound() {
     return found
 }                    
 
-FireSingles    = [0x01, 0x03]        // Ceedrun, Pteradon
-WaterSingles   = [0x05, 0x07, 0x09]  // Sibaloon, Kai-man, Anglar
-ThunderSingles = [0x0a, 0x0c, 0x0e]  // Pommy, Animal Pommy, Beast Pommy
-GroundSingles  = [0x10, 0x12]        // Rhinon, ToughGuy
+FireSingles    = [0x01, 0x03]        // Ceedrun and Pteradon
+WaterSingles   = [0x05, 0x07, 0x09]  // Sibaloon & Kai-man & Anglar
+ThunderSingles = [0x0a, 0x0c, 0x0e]  // Pommy & Animal Pommy & Beast Pommy
+GroundSingles  = [0x10, 0x12]        // Rhinon & ToughGuy
 
 function IsOneOf(charabom, ids) => any_of(ids, id => charabom == id)
 
-// Both sides must be single-type. Fire > Ground > Thunder > Water > Fire
+// Both sides must be single-type Charabom
+// Double type Charabmo complicates because the rules states that just one of teh elements is enough to give advantage, many alts on rallibretro
 function ElementAdvantage(attacker, defender) =>
        (IsOneOf(attacker, FireSingles)    && IsOneOf(defender, GroundSingles))
     || (IsOneOf(attacker, WaterSingles)   && IsOneOf(defender, FireSingles))
     || (IsOneOf(attacker, ThunderSingles) && IsOneOf(defender, WaterSingles))
     || (IsOneOf(attacker, GroundSingles)  && IsOneOf(defender, ThunderSingles))
 
-// $00807C: [8-Bits] Tactic List
-//          0x00 = First Move
-//          0x01 = Raid/Guard
-//          0x02 = Get Wild!
-//          0x03 = Skillfully
-//          0x04 = Defensive
-//          0x05 = Supremacy
 function TacticList() => byte(0x00807c)
 
 function TacticUsed(tactic) => GameState() == 0x04 && ScreenState() == 0x1a && TacticList() == tactic
 
-// $00BA04: [8-Bits] Balloms Enemies Killed (Full of Balloms)
 function BalloomsKilled() => byte(0x00BA04)
 
-// $010098: [8-Bits] Lives Count
-//          0x00 = Game Over
-//          0x04 = 3 lives
-//          0x06 = 5 lives
 function LivesCount() => byte(0x010098)
 
 function StageClearedNow() =>
@@ -199,8 +154,7 @@ function StageClearedNow() =>
 function PortalGates() => byte(0x00AB85)
 
 
-// $0022DC: [8-Bits] Block Kick Timer
-//          0x1E = Starts at 30 seconds and counts down
+//Block Kick Timer
 function BlockKickTimer() => byte(0x0022DC)
 
 function BlockKick() => GameState() == 0x07 && ScreenState() == 0x29 && Minigame() == 0x04
@@ -209,61 +163,32 @@ function FullOfBalloms() => GameState() == 0x07 && ScreenState() == 0x29 && Mini
 function LifeGained() => LivesCount() == prev(LivesCount()) + 1
 function BalloomsWrapped() => BalloomsKilled() < prev(BalloomsKilled())
 
-// $0104EC: [8-Bits] Hop Scotch Minigame Jump Circles
-//          0x32 = 50 Jumps (Perfect)
-//          Every 10 Jumps = 1 Item
-//          Not reset after the minigame, only when entering the minigame door again
+//Hop Scotch Minigame Jump Circles, you get an item every hops
 function HopScotchJumpCircles() => byte(0x0104EC)
 
-// $0055A8: [16-Bits] Stage Timer
-//          0x3840 = 4:00 (Stage Start)
-//          0x0000 = Game Over
+//Stage Timer
+//3840 = 4:00 minutes
 function StageTimer() => word(0x0055a8)
 
-// $00DA11: [8-Bits] Stage Cleared Flags
-//          Stage 1-1 = 0x00DA11, Stage 2-1 = 0x00DA41
+//Stage Cleared Flags
+
 function CurrentStageCleared() => byte(0x00da11 + Zones() * 0x30 + CurrentStage() * 0x02)
 
-// $00DB02: [8-Bits] Charabom Level
-//          Table of 30 slots, 0x10 bytes apart (Dorako = slot 0, Elemouse = slot 29)
-//          0x3c = Level 60
 function CharabomLevel(slot) => byte(0x00db02 + slot * 0x10)
 
 SoloCharabomIds = [0x01, 0x03, 0x05, 0x07, 0x09, 0x0a, 0x0c, 0x0e, 0x10, 0x12,
                    0x14, 0x15, 0x16, 0x17, 0x18,
                    0x1a]
 
-// $0081CC: [8-Bits] Rope Jump Count & Hop Scotch Timer
-//          0x28 = 40 Seconds (Hop Scotch start)
-//          0x0a = 10 Seconds
-//          0x00 = Time Over (Hop Scotch)
-//          0x63 = 99 Jumps
-//          0x64 = 100 Jumps (unlocks KameKing)
 function RopeJumpCount() => byte(0x0081CC)
 function HopScotchTimer() => byte(0x0081CC)
 
-// $008051: [8-Bits] Bomb Count
 function BombCount() => byte(0x008051)
 
-// $008053: [8-Bits] Fire Count
 function FireCount() => byte(0x008053)
 
-// $008184: [8-Bits] Find & Keep' Items Found
-//          0x00 = 0 Items Found
-//          0x01 = 1 Item Found
-//          0x02 = 2 Items Found
-//          0x03 = 3 Items Found
-//          0x04 = 4 Items Found
-//          0x05 = 5 Items Found
-//          0x06 = 6 Items Found
 function FindKeepItems() => byte(0x008184)
 
-// $00BA18: [8-Bits] Minigame
-//          0x00 = No Minigame
-//          0x01 = Jump the Jump Rope! | Full of Balloms
-//          0x02 = Bomb Kick Target Game! | Pierce Attack!
-//          0x03 = Hop Scotch! | Jump Race
-//          0x04 = Find & Keep'! | Block Kick
 function Minigame() => byte(0x00BA18)
 
 function PierceAttack() => ScreenState() == 0x29 && GameState() == 0x07 && Minigame() == 0x02
@@ -272,11 +197,6 @@ function BattleVictoryScreen() => GameState() == 0x04 && ScreenState() == 0x1b &
 
 function BattleWon() => BattleVictoryScreen() && (prev(ScreenState()) != 0x1b || prev(BattleModeResults()) != 0x01)
 
-// $00819C: [8-Bits] Bomb Kick Minigame Animation
-//          0x00 = Idle
-//          0x01 = Kicking Bomb
-//          0x02 = Happy
-//          0x03 = Sad
 function BombKickAnimation() => byte(0x00819C)
 
 CharabomLookup = {
@@ -312,19 +232,8 @@ CharabomLookup = {
     29: "Elemouse"
 }
 
-// $008224: [8-Bits] Battle Mode Results
-//          0x00 = Selecting Charabom
-//          0x01 = Victory
-//          0x02 = Defeat
 function BattleModeResults() => byte(0x008224)
 
-// $00DE78: [8-bit] Zones
-//          
-//          0x00 = Zone 1
-//          0x01 = Zone 2
-//          0x02 = Zone 3
-//          0x03 = Zone 4
-//          0x04 = Zone 5
 function Zones() => byte(0x00DE78)
 
 LivesLookup = {
@@ -341,7 +250,6 @@ LivesLookup = {
     10: "9",
 }
 
-// $01009C: [8-Bits] Current Stage
 function CurrentStage() => byte(0x01009C)
 
 RideLookup = { 0: "" }
@@ -358,9 +266,9 @@ rich_presence_conditional_display(GameState() == 0x07, "🎮 Clearing Stage {0}-
     rich_presence_value("Stage", CurrentStage() + 1),
     rich_presence_value("Bombs", BombCount()),
     rich_presence_value("Fire", FireCount()),
-    rich_presence_value("Boots", byte(0x00804D)),             // $00804D: Boots Count
+    rich_presence_value("Boots", byte(0x00804D)),            
     rich_presence_lookup("Lives", LivesCount(), LivesLookup),
-    rich_presence_lookup("Ride", byte(0x008063), RideLookup)  // $008063: Charaboms
+    rich_presence_lookup("Ride", byte(0x008063), RideLookup) 
 )
 
 rich_presence_conditional_display(GameState() == 0x06, "🗺️ Choosing stage")
@@ -830,9 +738,7 @@ achievement(
     && BattleWon()
     && never(GameState() != 0x04)
     && never(ScreenState() == 0x17)
-    // Defeat: reset right away
     && never(BattleDefeatScreen())
-    // Victory: the first frame can still unlock, the second one clears the progress
     && never(repeated(2, BattleVictoryScreen()))
 )
 
@@ -870,6 +776,10 @@ achievement(
     )
 )
 
+//REMMEMBER: stages 17 \ 18 / 19 are bosses in zone 1 to 4
+//stage 5 is different because it has 24 stages total
+//Reminder to check the adress to make sure
+//use adress persistent?
 achievement(
     id = 660705,
     badge = "758256",
@@ -881,6 +791,5 @@ achievement(
               CurrentStageCleared() == 1 &&
               StageTimer() >= 0x2a70 &&
               (Zones() != 0x00 || CurrentStage() != 0x00) &&
-              // Last 3 stages of each zone are bosses: 17-19 (indexes 0x10+), Lab 22-24 (0x15+)
               (CurrentStage() < 0x10 || (Zones() == 0x04 && CurrentStage() < 0x15))
 )

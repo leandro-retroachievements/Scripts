@@ -63,10 +63,18 @@ GardenBossFlags = [0x00DA31, 0x00DA33, 0x00DA35]
 function StageClearedFlag(zone, stage) => byte(0x00da11 + (zone - 1) * 0x30 + (stage - 1) * 0x02)
 
 
+// $00DA00: [8-Bits] Zone 1 First-Clear Flag
+//          Zones 2-5 use $00DA01-$00DA04
+//          0x00 = First stage not cleared yet
+//          0x01 = First stage cleared
+function FirstClearFlag(zone) => byte(0x00da00 + zone - 1)
+
 function ZoneClearedNow(zone, stage_count) =>
     GameState() == 0x07 &&
-    all_of(range(1, stage_count), stage => StageClearedFlag(zone, stage) == 1) &&
-    any_of(range(1, stage_count), stage => prev(StageClearedFlag(zone, stage)) == 0)
+    FirstClearFlag(zone) == 1 &&
+    all_of(range(2, stage_count), stage => StageClearedFlag(zone, stage) == 1) &&
+    (prev(FirstClearFlag(zone)) == 0
+        || any_of(range(2, stage_count), stage => prev(StageClearedFlag(zone, stage)) == 0))
 
 GardenStages   = 19
 LibraryStages  = 19
@@ -657,7 +665,7 @@ achievement(
     title = "Thornless Triumph", type = "missable",
     description = "In a single session, start the Garden Zone and defeat its boss without losing a life",
     points = 10,
-    trigger = once(GameState() >= 0x06 && GameState() <= 0x07 && Zones() == 0x00 && Zone1Fresh())
+    trigger = once(GameState() >= 0x06 && GameState() <= 0x07 && Zones() == 0x00 && FirstClearFlag(1) == 0x01 && Zone1Fresh())
         && disable_when(Zones() == 0x00 && LivesCount() < prev(LivesCount()), until = GameState() <= 0x03)
         && never(Zones() != 0x00)
         && never(GameState() <= 0x03)

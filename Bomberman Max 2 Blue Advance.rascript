@@ -448,6 +448,8 @@ leaderboard(
 //ACHIEVEMENTS
 
 achievement(
+    id = 660670,
+    badge = "758228",
     title = "Garden Pest Control",
     description = "Defeat Oodrey, the Garden boss in Zone 1",
     points = 5,
@@ -458,6 +460,8 @@ achievement(
 )
 
 achievement(
+    id = 660671,
+    badge = "758229",
     title = "Overdue Return",
     description = "Defeat Imiderth, the Library boss in Zone 2",
     points = 5,
@@ -468,6 +472,8 @@ achievement(
 )
 
 achievement(
+    id = 660672,
+    badge = "758230",
     title = "Dinner Is Served",
     description = "Defeat Oven Range, the Dining boss in Zone 3",
     points = 5,
@@ -478,6 +484,8 @@ achievement(
 )
 
 achievement(
+    id = 660673,
+    badge = "758231",
     title = "Tool Time's Over",
     description = "Defeat Kombine3, the Toolshop boss in Zone 4",
     points = 5,
@@ -488,6 +496,8 @@ achievement(
 )
 
 achievement(
+    id = 660674,
+    badge = "758232",
     title = "Lab Shutdown",
     description = "Defeat Mad Brain, the final boss in Zone 5",
     points = 10,
@@ -498,6 +508,8 @@ achievement(
 )
 
 achievement(
+    id = 660675,
+    badge = "758233",
     title = "Bloom and Doom",
     description = "Complete all stages in the Garden Zone",
     points = 5,
@@ -505,6 +517,8 @@ achievement(
 )
 
 achievement(
+    id = 660676,
+    badge = "758234",
     title = "Read Between the Blasts",
     description = "Complete all stages in the Library Zone",
     points = 5,
@@ -512,6 +526,8 @@ achievement(
 )
 
 achievement(
+    id = 660677,
+    badge = "758235",
     title = "Bomb Appétit",
     description = "Complete all stages in the Dining Zone",
     points = 5,
@@ -519,6 +535,8 @@ achievement(
 )
 
 achievement(
+    id = 660678,
+    badge = "758236",
     title = "Blown to Bolts",
     description = "Complete all stages in the Toolshop Zone",
     points = 5,
@@ -526,6 +544,8 @@ achievement(
 )
 
 achievement(
+    id = 660679,
+    badge = "758237",
     title = "Volatile Results",
     description = "Complete all stages in the Lab Zone",
     points = 5,
@@ -533,6 +553,8 @@ achievement(
 )
 
 achievement(
+    id = 660702,
+    badge = "758252",
     title = "Small Spark",
     description = "Clear a stage while carrying the minimum amount of bomb and fire power",
     points = 1,
@@ -542,6 +564,8 @@ achievement(
 )
 
 achievement(
+    id = 660703,
+    badge = "758253",
     title = "Full Blast",
     description = "Clear a stage while carrying the maximum amount of bomb and fire power",
     points = 2,
@@ -551,6 +575,8 @@ achievement(
 )
 
 achievement(
+    id = 660704,
+    badge = "758254",
     title = "Glass Cannon",
     description = "Clear a stage with maximum fire power and the minimum bomb count",
     points = 3,
@@ -560,6 +586,8 @@ achievement(
 )
 
 achievement(
+    id = 660680,
+    badge = "758257",
     title = "Battle Rookie",
     description = "Win five battles in Battle Mode using any Charabom in a single session",
     points = 3,
@@ -568,6 +596,8 @@ achievement(
 )
 
 achievement(
+    id = 660681,
+    badge = "758244",
     title = "Mystery Jumper",
     description = "Jump 100 times and obtain the mysterious prize in the Jump the Jump Rope minigame",
     points = 10,
@@ -579,6 +609,8 @@ achievement(
 )
 
 achievement(
+    id = 660682,
+    badge = "758243",
     title = "Master Explorer",
     description = "Find all ten Charaboms scattered across the zones",
     points = 5,
@@ -586,6 +618,8 @@ achievement(
 )
 
 achievement(
+    id = 660683,
+    badge = "758262",
     title = "Charabom Collector", type = "missable",
     description = "Obtain all 16 Charaboms available without trading. Choose your merges carefully!",
     points = 10,
@@ -595,6 +629,8 @@ achievement(
 )
 
 achievement(
+    id = 660684,
+    badge = "758263",
     title = "Fully Evolved",
     description = "Level up any Charabom until it reaches Level 60",
     points = 25,
@@ -605,6 +641,8 @@ achievement(
 )
 
 achievement(
+    id = 660685,
+    badge = "758255",
     title = "Mission Complete",
     description = "Achieve an area clear rate of 80% or higher and unlock the good ending",
     points = 10,
@@ -614,6 +652,8 @@ achievement(
 )
 
 achievement(
+    id = 660688,
+    badge = "758238",
     title = "Thornless Triumph", type = "missable",
     description = "In a single session, start the Garden Zone and defeat its boss without losing a life",
     points = 10,
@@ -627,6 +667,8 @@ achievement(
 )
 
 achievement(
+    id = 660686,
+    badge = "758239",
     title = "Silent Victory", type = "missable",
     description = "In a single session, start the Library Zone and defeat its boss without losing a life",
     points = 10,
@@ -640,6 +682,8 @@ achievement(
 )
 
 achievement(
+    id = 660687,
+    badge = "758240",
     title = "Clean Plate Club", type = "missable",
     description = "In a single session, start the Dining Zone and defeat its boss without losing a life",
     points = 10,
@@ -653,6 +697,8 @@ achievement(
 )
 
 achievement(
+    id = 660689,
+    badge = "758241",
     title = "Unscathed and Unbolted", type = "missable",
     description = "In a single session, start the Toolshop Zone and defeat its boss without losing a life",
     points = 10,
@@ -666,6 +712,8 @@ achievement(
 )
 
 achievement(
+    id = 660690,
+    badge = "758242",
     title = "Flawless Experiment", type = "missable",
     description = "In a single session, start the Lab Zone and defeat its boss without losing a life",
     points = 25,
@@ -679,6 +727,8 @@ achievement(
 )
 
 achievement(
+    id = 660691,
+    badge = "758245",
     title = "Picture Perfect",
     description = "Get all 6 items in the Find and Keep minigame",
     points = 5,
@@ -689,6 +739,8 @@ achievement(
 )
 
 achievement(
+    id = 660692,
+    badge = "758246",
     title = "Three for Three",
     description = "Get all 3 good items in the Bomb Kick minigame",
     points = 4,
@@ -700,6 +752,8 @@ achievement(
 )
 
 achievement(
+    id = 660693,
+    badge = "758247",
     title = "Hop, Skip, and Win",
     description = "Get all 50 jumps in the Hop Scotch minigame with at least 10 seconds remaining",
     points = 5,
@@ -712,6 +766,8 @@ achievement(
 )
 
 achievement(
+    id = 660694,
+    badge = "758248",
     title = "Balloom Sweep",
     description = "Destroy 40 Balloms in a single attempt at Full of Balloms",
     points = 4,
@@ -723,6 +779,8 @@ achievement(
 )
 
 achievement(
+    id = 660695,
+    badge = "758249",
     title = "Piercing Success",
     description = "Increase your life count in the Pierce Attack minigame",
     points = 4,
@@ -731,6 +789,8 @@ achievement(
 )
 
 achievement(
+    id = 660696,
+    badge = "758250",
     title = "Watch Your Step",
     description = "Increase your life count in Jump Race minigame without stepping on a damaged floor",
     points = 4,
@@ -742,6 +802,8 @@ achievement(
 )
 
 achievement(
+    id = 660697,
+    badge = "758251",
     title = "Quick Kicks",
     description = "Increase your life count in the Block Kick minigame while at least 25 seconds remain",
     points = 5,
@@ -751,6 +813,8 @@ achievement(
 )
 
 achievement(
+    id = 660698,
+    badge = "758258",
     title = "Tactical Mastery",
     description = "Use three different tactics in a single battle and win in Battle Mode",
     points = 5,
@@ -765,6 +829,8 @@ achievement(
 )
 
 achievement(
+    id = 660699,
+    badge = "758259",
     title = "Elemental Edge",
     description = "Win a single-type Battle Mode matchup where you have the elemental advantage",
     points = 2,
@@ -773,6 +839,8 @@ achievement(
 )
 
 achievement(
+    id = 660700,
+    badge = "758260",
     title = "Defying Nature",
     description = "Win a single-type Battle Mode matchup where the enemy has the elemental advantage",
     points = 3,
@@ -781,6 +849,8 @@ achievement(
 )
 
 achievement(
+    id = 660701,
+    badge = "758261",
     title = "Mix and Match",
     description = "Merge two Charaboms to create a new one",
     points = 2,
@@ -793,6 +863,8 @@ achievement(
 )
 
 achievement(
+    id = 660705,
+    badge = "758256",
     title = "No Time to Waste",
     description = "Clear a brand new stage before the game clock reaches 3:00",
     points = 5,
